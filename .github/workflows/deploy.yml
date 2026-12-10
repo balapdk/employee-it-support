@@ -1,0 +1,29 @@
+name: CI-CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - name: Verify Files
+        run: |
+          test -f site/index.html
+          test -f site/styles.css
+          test -f site/app.js
+
+      - name: Verify Title
+        run: |
+          grep -q "Employee IT Support Portal" site/index.html
+
+      - name: Check JS
+        run: |
+          node --check site/app.js
